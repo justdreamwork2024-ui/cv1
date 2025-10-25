@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية - أريج الأحمدي</title>
+    <!-- تم تصحيح رابط تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط 'Tajawal' من Google Fonts لدعم العربية بشكل أفضل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تطبيق الخط المخصص على كامل الصفحة وتغيير الخلفية إلى رمادي فاتح جديد */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #e8e8e8; /* رمادي فاتح جديد */
+            /* التأكد من أن الـ HTML والـ body تمتدان لملء الارتفاع المتاح */
+            height: 100%;
+            min-height: 100vh; /* يضمن على الأقل ارتفاع الشاشة الكامل */
+        }
+        html {
+            height: 100%;
+        }
+        
+        /* تصميم الأزرار (Tabs) النشطة وغير النشطة */
+        .tab-button.active {
+            background-color: #da4444; /* أحمر مرجاني - Active State */
+            color: white;
+            border-color: #da4444;
+            /* استخدام ظل بلون التمييز */
+            box-shadow: 0 4px 6px -1px rgba(218, 68, 68, 0.4), 0 2px 4px -2px rgba(218, 68, 68, 0.2);
+        }
+        .tab-button:not(.active) {
+            background-color: #fcfcfc; /* أبيض نقي للأزرار غير النشطة */
+            color: #37474f; /* لون النص الكحلي الداكن */
+            border-color: transparent;
+            opacity: 1;
+        }
+        .tab-button:not(.active):hover {
+            opacity: 0.9;
+            background-color: #607d8b; /* أزرق Slate باهت - Hover Effect */
+            color: white;
+        }
+        /* إخفاء المحتوى غير النشط */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* أيقونة مخصصة لنقاط القائمة - تم تغيير اللون إلى لون التمييز */
+        .custom-list li {
+            position: relative;
+            padding-right: 28px; 
+            margin-bottom: 8px;
+            color: #37474f; /* النص الأساسي */
+        }
+        .custom-list li::before {
+            content: '•'; 
+            position: absolute;
+            right: 0;
+            top: 2px;
+            color: #da4444; /* أحمر مرجاني داكن للأيقونات */
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        /* تطبيق اللون الأساسي على كل النصوص المهمة */
+        h1, h2 {
+             color: #37474f; /* أزرق كحلي داكن: Primary Text/Headings */
+        }
+        h3 {
+             color: #607d8b; /* أزرق Slate باهت: Secondary Accent for Sub-headings */
+        }
+        /* تعديل فاصل العنوان ليتناسب مع اللون الجديد */
+        .border-accent {
+            border-color: #da4444; /* أحمر مرجاني */
+        }
+        /* خلفية العناصر التي كانت بيضاء/مزرق - نستخدم الأبيض النقي للمحتوى الرئيسي */
+        .bg-element {
+            background-color: #ffffff; /* أبيض نقي */
+        }
+    </style>
+</head>
+<body class="antialiased h-full">
+
+    <div class="container mx-auto max-w-4xl p-4 md:p-8">
+        
+        <!-- 1. ترويسة الصفحة (الاسم والمنصب) - الخلفية: أبيض نقي -->
+        <header class="text-center bg-element p-6 rounded-lg shadow-md mb-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#37474f]">أريج عبد الله رجاء الله الأحمدي</h1>
+            <p class="text-xl text-[#37474f] mt-2 opacity-80">مشرفة تربوية </p>
+        </header>
+
+        <!-- 2. أزرار التنقل (Tabs) -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-6" id="tab-navigation">
+            <button class="tab-button active text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('info', this)">
+                 البيانات العامة والهدف الوظيفي
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('skills', this)">
+                المؤهلات والمهارات
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('experience', this)">
+                الخبرات العملية
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('research', this)">
+                الأبحاث والمؤتمرات
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('courses', this)">
+                الدورات التدريبية
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('initiatives', this)">
+                المبادرات والمشاريع
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('awards', this)">
+                الجوائز
+            </button>
+            <button class="tab-button text-sm md:text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" onclick="showTab('publications', this)">
+                الكتيبات والإصدارات
+            </button>
+        </nav>
+
+        <!-- 3. حاوية المحتوى -->
+        <main id="tab-content-container" class="bg-white p-6 md:p-8 rounded-lg shadow-lg">
+
+            <!-- القسم الأول: البيانات والهدف (يظهر افتراضياً) -->
+            <section id="info" class="tab-content active mb-8">
+                <!-- استخدام اللون الأحمر المرجاني لفاصل العنوان -->
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">الهدف الوظيفي</h2>
+                <p class="text-[#37474f] leading-relaxed mb-6">
+                    مشرفة تربوية خبيرة تتمتع بمهارات تقنية متقدمة، تسعى إلى دعم المدارس وتمكينها من تحقيق معايير التميز المؤسسي عبر تبني أحدث الممارسات الإشرافية وتنمية الكفاءات التعليمية بما ينسجم مع مستهدفات التحول الوطني في التعليم.
+                </p>
+
+                <h3 class="text-xl font-semibold mb-3">بيانات التواصل</h3>
+                <ul class="space-y-2 text-[#37474f]">
+                    <li><strong>الموقع:</strong> المملكة العربية السعودية - المدينة المنورة</li>
+                    <li><strong>البريد الإلكتروني:</strong> sp920457@mg.moe.gov.sa</li>
+                    <li><strong>الهاتف:</strong> +966 566703202</li>
+                </ul>
+            </section>
+
+            <!-- القسم الثاني: المؤهلات والمهارات -->
+            <section id="skills" class="tab-content mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">المؤهلات العلمية</h2>
+                        <ul class="custom-list space-y-2 text-[#37474f]">
+                            <li>بكالوريوس علوم الحاسبات (امتياز مع مرتبة الشرف الأولى) - جامعة طيبة (٢٠٠٥).</li>
+                            <li>باحثة ماجستير في تخصص الإدارة والقيادة التربوية.</li>
+                            <li>الشهادة المهنية الاحترافية في تصميم خبرات التعليم الالكتروني (ELXD-A).</li>
+                            <li>عضوة في الجمعية السعودية للعلوم التربوية والنفسية (جستن).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">المهارات الرئيسية</h2>
+                        <!-- استخدام الأزرق Slate الباهت للعناوين الفرعية -->
+                        <h3 class="text-lg font-semibold mb-2">إدارية وإشرافية:</h3>
+                        <ul class="custom-list list-disc list-outside space-y-1 text-[#37474f] mb-4">
+                            <li>قيادة عمليات الدعم التربوي والإشرافي.</li>
+                            <li>بناء الخطط التطويرية والإشرافية.</li>
+                            <li>تنمية الكفاءات التعليمية.</li>
+                        </ul>
+                        <!-- استخدام الأزرق Slate الباهت للعناوين الفرعية -->
+                        <h3 class="text-lg font-semibold mb-2">تقنية:</h3>
+                        <ul class="custom-list list-disc list-outside space-y-1 text-[#37474f]">
+                            <li>إدارة أنظمة التعلم الإلكتروني (LMS).</li>
+                            <li>تحليل البيانات وذكاء الأعمال.</li>
+                            <li>استخدام أدوات الذكاء الاصطناعي في التعليم.</li>
+                            <li>تطوير المحتوى التعليمي الرقمي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثالث: الخبرات العملية -->
+            <section id="experience" class="tab-content mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">التسلسل الوظيفي</h2>
+                <ul class="custom-list space-y-3 text-[#37474f]">
+                    <li><strong>مشرفة تربوية ومقدمة خدمات دعم التميز المدرسي</strong> (قطاع التعليم بقباء - ١٤٤٥ حتى الآن).</li>
+                    <li><strong>مشرفة حاسب آلي</strong> (مكتب التعليم غرب المدينة - بنات - ١٤٣٩ إلى ١٤٤٤).</li>
+                    <li><strong>معلمة حاسب آلي</strong> (المرحلتين المتوسطة والثانوية - ١٤٣١ إلى ١٤٣٩).</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold mt-6 mb-3">عضويات ولجان بارزة</h3>
+                <ul class="custom-list list-disc list-outside space-y-2 text-[#37474f]">
+                    <li>عضوة في برنامج مواهب شاغلي الوظائف التعليمية (وزارة التعليم).</li>
+                    <li>عضوة في لجان الأداء الوظيفي والاستعداد للعام الدراسي.</li>
+                    <li>رئيسة وعضوة في لجان التصاميم والدعم الفني لملتقيات متعددة.</li>
+                    <li>عضوة مقرر في لجنة دعم منصة مدرستي (١٤٤٢).</li>
+                    <li>مدرب مركزي لمهارات التقويم الإلكتروني وساعة برمجة ونظام المسارات.</li>
+                </ul>
+            </section>
+
+            <!-- القسم الرابع: الأبحاث والمؤتمرات -->
+            <section id="research" class="tab-content mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">الأبحاث والدراسات المعتمدة</h2>
+                <ul class="custom-list space-y-2 text-[#37474f] mb-6">
+                    <li>التنبؤ بمستقبل أنظمة إدارة التعلم الإلكتروني (LMS) المدعومة بالذكاء الاصطناعي (المجلة الدولية لتكنولوجيا التعليم - ٢٠٢٤).</li>
+                    <li>واقع استثمار أداة المسارات التعليمية في منصة مدرستي لعلاج الفاقد التعليمي (المجلة الدولية للبحث والتطوير التربوي).</li>
+                </ul>
+                
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">المؤتمرات والملتقيات (مشاركة)</h2>
+                <ul class="custom-list space-y-2 text-[#37474f]">
+                    <li>المؤتمر الدولي لتطبيقات الذكاء الاصطناعي في تطوير التعليم الرقمي (ورقة عمل).</li>
+                    <li>ملتقى التميز التعليمي للصفوف الأولية (ورقة عمل: نافس بذكاء).</li>
+                    <li>مؤتمر مكة الدولي للمناهج ومؤتمر تطوير المناهج (جدة) (ورقة عمل).</li>
+                    <li>ملتقى التقويم كفاءة وفاعلية (ورقة عمل: البدائل الرقمية).</li>
+                </ul>
+            </section>
+
+            <!-- القسم الخامس: الدورات التدريبية -->
+            <section id="courses" class="tab-content mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">الدورات التدريبية</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <!-- استخدام الأزرق Slate الباهت للعناوين الفرعية -->
+                        <h3 class="text-lg font-semibold mb-2">دورات تم تقديمها (كمدرب):</h3>
+                        <p class="text-[#37474f] mb-4">تقديم ما يقارب 500 ساعة تدريبية لتمكين الميدان، منها:</p>
+                        <ul class="custom-list space-y-2 text-[#37474f]">
+                            <li>التمكين المتقدم للتعليم وفق مدخل التعليمي (١٤٤٦هـ).</li>
+                            <li>ممارسات فاعلة في تقديم خدمات دعم التميز المدرسي (١٤٤٦هـ).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <!-- استخدام الأزرق Slate الباهت للعناوين الفرعية -->
+                        <h3 class="text-lg font-semibold mb-2">دورات تم الالتحاق بها (كمتدرب):</h3>
+                        <p class="text-[#37474f] mb-4">الالتحاق بما يزيد عن 500 ساعة تدريبية لتعزيز الكفاءة، منها:</p>
+                        <ul class="custom-list space-y-2 text-[#37474f]">
+                            <li>الممارسات الاشرافية (التحديات والفرص) (١٤٤٦هـ).</li>
+                            <li>النموذج الاشرافي في ضوء تمكين المدرسة (١٤٤٦هـ).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم السادس: المبادرات والمشاريع -->
+            <section id="initiatives" class="tab-content mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">المبادرات والمشاريع النوعية</h2>
+                <ul class="custom-list space-y-2 text-[#37474f]">
+                    <li>المشاركة في مبادرة البيئة التجريبية للذكاء الاصطناعي في التعليم الرقمي - مسار البحث والتطوير.</li>
+                    <li>تنفيذ مبادرة (البدائل الرقمية) لمعالجة تقويم المهارات العملية عن بعد خلال جائحة كورونا.</li>
+                    <li>المشاركة في حملة "ساعة برمجة" وتعليم الطلبة أساسيات البرمجة (شهادة شكر من الوزارة ومايكروسوفت).</li>
+                    <li>تنظيم مسابقات وتحديات في المجالات التقنية لتعزيز الانتماء الوطني والمهارات الرقمية.</li>
+                    <li>تقديم الدعم والمساندة في تفعيل الشاشات التفاعلية داخل الصفوف وتنفيذ دروس تطبيقية.</li>
+                </ul>
+            </section>
+            
+            <!-- القسم السابع: الجوائز -->
+            <section id="awards" class="tab-content mb-8">
+                <div class="grid grid-cols-1 gap-6"> 
+                    <div>
+                        <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">الجوائز المحلية</h2>
+                        <ul class="custom-list space-y-2 text-[#37474f]">
+                            <li>الفوز في المسابقة الوزارية (مدرستي الرقمية) - (التعليم الالكتروني والتعليم عن بعد).</li>
+                            <li>المشاركة في مسابقة جائزة خليفة التربوية - مجال البحوث التربوية.</li>
+                            <li>المشاركة في مسابقة داتاتون مكتب التربية العربي لدول الخليج.</li>
+                            <li>المشاركة في تحكيم منتجات المسابقة الوزارية (مدرستي الرقمية).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثامن: الكتيبات والإصدارات -->
+            <section id="publications" class="tab-content mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2">الكتيبات والإصدارات</h2>
+                <ul class="custom-list space-y-2 text-[#37474f]">
+                    <li>إنجازات مكتب تعليم غرب المدينة بنات - سيرة ومسيرة.</li>
+                    <li>تدريس الحاسب وتقنية المعلومات وفق منحى STEM التكاملي.</li>
+                    <li>إنجازات ومدلولات تفعيل المنصات الافتراضية وقنوات عين التعليمية.</li>
+                    <li>الدليل الارشادي التفاعلي المصور في تفعيل أدوات MICROSOFT TEAMS.</li>
+                    <li>التعلم القائم على المشروعات - في مادة الحاسب الآلي للمرحلة الثانوية.</li>
+                    <li>البوربوينت التفاعلي باستخدام أداة CLASS POINT.</li>
+                    <li>المعلمون رايات خفاقة وقيادات في أوقات الأزمات وإعادة تصور للمستقبل الواعد.</li>
+                    <li>التقرير الختامي وتقارير ختام أعمال نظام إدارة التعلم الالكتروني (منصة مدرستي).</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 4. كود JavaScript للتحكم بالـ Tabs -->
+    <script>
+        // الحصول على جميع الأزرار وجميع أقسام المحتوى
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        function showTab(tabId, clickedButton) {
+            // أولاً: إخفاء جميع أقسام المحتوى
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // ثانياً: إزالة تنسيق "النشط" من جميع الأزرار
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // ثالثاً: إظهار المحتوى المستهدف
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            // رابعاً: إضافة تنسيق "النشط" للزر الذي تم النقر عليه
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+        }
+
+        // إظهار القسم الأول بشكل افتراضي عند تحميل الصفحة
+        // (تمت معالجته بإضافة كلاس 'active' مباشرة في الـ HTML)
+    </script>
+
+</body>
+</html>
